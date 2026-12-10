@@ -21,7 +21,7 @@ Sample scripts are provided to get you started. These all should be fairly self-
 
 ## How to install
 
-https://github.com/carsonsfire/KritaScriptLauncher/releases/latest/download/KritaScriptLauncher.zip
+https://github.com/carsonfire/KritaScriptLauncher/releases/download/v1.0.0/KritaScriptLauncher.zip
 
 Copy/paste that link via Krita's menu: Tools > Scripts > Import Python Plugin From Web
 
