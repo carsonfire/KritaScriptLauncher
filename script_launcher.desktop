@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Service
+ServiceTypes=Krita/PythonPlugin
+X-KDE-Library=script_launcher
+X-Python-2-Compatible=false
+Name=Script Launcher
+Comment=Category tabs to access scripts and shortcuts
