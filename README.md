@@ -5,10 +5,10 @@
 
 Krita 5/6 docker with category tabs to quickly access endless scripts and shortcuts. This is inspired by and similar to the wonderful WORKFLOW BUTTONS docker. The difference is that your functions are listed as plain text, clickable, instead of icon buttons, and divided into categories so you can manage smaller groups of scripts at a time.
 
-If you're new to Krita scripts, they can do almost anything you can imagine to extend Krita's functionality. The following displays my current collection (constantly changing) using different color themes, and I will post many of these scripts here on GitHub, or on my [Carson Fire blog](https://carsonfire.wordpress.com/) where you can also get a load of my comics and art.
+If you're new to Krita scripts, they can do almost anything you can imagine to extend Krita's functionality. I will post many of these scripts here on GitHub, or on my [Carson Fire blog](https://carsonfire.wordpress.com/) where you can also get a load of my comics and art. Some scripts are available in the sample scripts folder, above, but you need to manually drop them into a launcher category.
 
 <p align="center">
-<img width="789" height="746" alt="image" src="https://github.com/user-attachments/assets/da856d15-cc6e-4f14-9695-c0d73f58833a" />
+<img width="526" height="373" alt="image" src="https://github.com/user-attachments/assets/ccb8cb61-00ad-452f-a4e3-0a379af4667d" />
 </p>
 
 Some examples of what Krita scripting can do:
@@ -22,7 +22,10 @@ Some examples of what Krita scripting can do:
 
 ## How to use
 
-The default folder for your script collection is `launcher/basic`; Script Launcher will create this automatically if it doesn't already exist. Script Launcher will also pop in a sample script to get you started, `hello_world.py`. This script just says "Hello world!" when you click on it.
+The default folder for your script collection is `launcher/basic`; Script Launcher will create this automatically if it doesn't already exist. Script Launcher will also pop in a sample script to get you started, `hello_world.py`. This script just says "Hello world!" when you click on it. It will also create `refresh-launcher.py` which can be used to update changes to the launcher while Krita is still running. These are also available in the sample scripts folder, above.
+
+> [!NOTE]
+> The use of a script to refresh the launcher instead of a dedicated refresh button is a deliberate choice: all additional UI on a Krita docker makes it increasingly difficult to fit dockers into your work area; the less visible bells and whistles, the better. The refresh script can be moved or deleted based on your workflow; you may not want or need it. The launcher will always refresh on restarting Krita anyway.
 
 Change the default folder in `script_launcher.py` by editing this line:
 
