@@ -1,23 +1,45 @@
-# KritaScriptLauncher
+# Krita Script Launcher Docker
 
-Krita 5/6 docker with category tabs to quickly access endless scripts and shortcuts.
+Krita 5/6 docker with category tabs to quickly access endless scripts and shortcuts. This is inspired by and similar to the wonderful WORKFLOW BUTTONS docker. The difference is that your functions are listed as plain text, clickable, instead of icon buttons, and divided into categories so you can manage smaller groups of scripts at a time.
+
+If you're new to Krita scripts, they can do almost anything you can imagine to extend Krita's functionality. The following displays my current collection (constantly changing) using different color themes, and I will post many of these scripts here on GitHub, or on my [Carson Fire blog](https://carsonfire.wordpress.com/) where you can also get a load of my comics and art.
 
 <p align="center">
-<img width="334" height="210" alt="image" src="https://github.com/user-attachments/assets/1dfb52e7-c509-4d09-b100-0122c8177da9" /> <img width="334" height="210" alt="image" src="https://github.com/user-attachments/assets/946b31eb-1432-41b5-88f4-2b0b7a4b61c7" />
+<img width="789" height="746" alt="image" src="https://github.com/user-attachments/assets/da856d15-cc6e-4f14-9695-c0d73f58833a" />
 </p>
+
+Some examples of what Krita scripting can do:
+
+- replicate functions but fix default annoyances
+- customize cascade/tiling behavior
+- maximize/minimize/save all files at once
+- manage dockers, such as clicking to toggle particular dockers
+- manage layers
+- all sorts of shortcuts
 
 ## How to use
 
-Let's keep it simple, sport.
+The default folder for your script collection is `launcher/basic`; Script Launcher will create this automatically if it doesn't already exist. Script Launcher will also pop in a sample script to get you started, `hello_world.py`. This script just says "Hello world!" when you click on it.
 
-1. Create categories by adding new folders to pykrita/launchable/
-2. Drop your scripts into those folders
+Change the default folder in `script_launcher.py` by editing this line:
 
-That's it! New categories and scripts will appear on restart. The categories are alphabetical, so it's a good idea to put frequently used scripts in the first folder. Give your scripts clear, descriptive names, as they will be used to create menu items. Organization is all in your hands.
+~~~~~~~~~~~
+LAUNCHABLE_SUBDIR = "launcher"
+~~~~~~~~~~~
 
-The menu items scroll, so you can fit this docker into as small a space as you want (within reason).
+The initial category is `basic`; to change the name of the category, just change the name of the folder. Add more categories by making new folders, and dropping scripts in them. Script Launcher ignores empty folders.
 
-Sample scripts are provided to get you started. These all should be fairly self-explanatory, and should work in Krita 5 and 6. Get rid of whatever you don't want.
+All Krita scripts live in your `pykrita` folder. Here's where to find it:
+
+| OS      | Path                                          |
+|:--------|:----------------------------------------------|
+| Windows | `%APPDATA%\krita\pykrita`                     |
+| Linux   | `~/.local/share/krita/pykrita`                |
+| macOS   | `~/Library/Application Support/krita/pykrita` |
+
+Give your scripts descriptive names so later you know what they're supposed to do. If your script creates flowers, call your script `create_flowers.py` and it will be listed in the launcher as "Create Flowers". If your script creates flowers then delivers peace to the entire world, try `create-flowers-and-world-peace.py`. The launcher window scrolls, so the docker fits wherever. Your categories can contain as few or as many scripts as you want; however you want to configure it to make your workflow easy.
+
+For changes to take effect, start/restart Krita.
 
 ## How to install
 
@@ -28,7 +50,3 @@ Copy/paste that link via Krita's menu: Tools > Scripts > Import Python Plugin Fr
 OR click to download, then choose the ZIP from your desktop with Tools > Scripts > Import Python Plugin From File
 
 THEN start or restart Krita, click on "Script Launcher" under Settings > Dockers.
-
-## Weaksauce warning
-
-Created with Grok, if you're worried about such things.
