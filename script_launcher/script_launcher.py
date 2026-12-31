@@ -18,9 +18,7 @@ except ImportError:
     from PyQt5.QtCore import Qt, QRect, QSize, QPoint
     from PyQt5.QtGui import QPalette
 
-
 LAUNCHABLE_SUBDIR = "launcher"
-
 
 # ---------------------------------------------------------------------
 # Simple FlowLayout so category buttons can wrap
@@ -96,7 +94,6 @@ class FlowLayout(QLayout):
 
         return y + line_height - rect.y()
 
-
 # ---------------------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------------------
@@ -121,12 +118,10 @@ def run_script(rel_path: str):
     if "main" in namespace and callable(namespace["main"]):
         namespace["main"]()
 
-
 def make_display_name(filename: str) -> str:
     stem = Path(filename).stem
     name = stem.replace("-", " ").replace("_", " ")
     return name.title()
-
 
 # ---------------------------------------------------------------------
 # Main Docker
@@ -135,6 +130,7 @@ class ScriptLauncherDocker(DockWidget):
     def __init__(self):
         super().__init__()
         self.setWindowTitle("Script Launcher")
+        self.setObjectName("script_launcher_docker")   # reliable identifier
 
         main = QWidget()
         self.setWidget(main)
@@ -194,8 +190,37 @@ class ScriptLauncherDocker(DockWidget):
         QApplication.instance().paletteChanged.connect(self.update_colors)
 
     # ------------------------------------------------------------------
+    def refresh(self):
+        """Re-scan the launcher folder and rebuild the UI."""
+        current = self.current_category
+
+        self._scan_scripts()
+        self._build_category_buttons()
+
+        if current and current in self.categories:
+            self._show_category(current)
+            if current in self.category_buttons:
+                self.category_buttons[current].setChecked(True)
+        elif self.categories:
+            first = next(iter(self.categories))
+            self._show_category(first)
+            if first in self.category_buttons:
+                self.category_buttons[first].setChecked(True)
+        else:
+            # Nothing left – clear the list
+            while self.list_layout.count():
+                item = self.list_layout.takeAt(0)
+                if item.widget():
+                    item.widget().deleteLater()
+            self.script_labels.clear()
+
+        self.update_colors()
+        print("Script Launcher refreshed")
+
+    # ------------------------------------------------------------------
+    
     def _ensure_structure(self):
-        """Create launcher/basic/hello-world.py if the launcher folder is missing."""
+        """Create launcher/basic/ with hello-world.py and refresh-launcher.py if missing."""
         pykrita = Path(Krita.instance().getAppDataLocation()) / "pykrita"
         launcher = pykrita / LAUNCHABLE_SUBDIR
 
@@ -205,8 +230,9 @@ class ScriptLauncherDocker(DockWidget):
         basic_dir = launcher / "basic"
         basic_dir.mkdir(parents=True, exist_ok=True)
 
-        sample_path = basic_dir / "hello-world.py"
-        sample_code = '''from krita import *
+        # --- hello-world.py ---
+        hello_path = basic_dir / "hello-world.py"
+        hello_code = '''from krita import *
 
 def main():
     try:
@@ -215,16 +241,27 @@ def main():
         from PyQt5.QtWidgets import QMessageBox
 
     QMessageBox.information(None, "Script Launcher", "Hello world!")
-'''
-        sample_path.write_text(sample_code, encoding="utf-8")
+    '''
+        hello_path.write_text(hello_code, encoding="utf-8")
+
+        # --- refresh-launcher.py ---
+        refresh_path = basic_dir / "refresh-launcher.py"
+        refresh_code = '''from krita import Krita
+
+def main():
+    for docker in Krita.instance().dockers():
+        if docker.objectName() == "script_launcher_docker":
+            docker.refresh()
+            return
+    print("Script Launcher docker not found")
+    '''
+        refresh_path.write_text(refresh_code, encoding="utf-8")
+
         print(f"Script Launcher: created example structure at {launcher}")
 
     # ------------------------------------------------------------------
     def _scan_scripts(self):
-        """Only subfolders of launcher/ become categories.
-        Loose .py files in launcher/ are ignored.
-        """
-        self._ensure_structure()   # ← creates the starter structure if needed
+        self._ensure_structure()
 
         pykrita = Path(Krita.instance().getAppDataLocation()) / "pykrita"
         launchable = pykrita / LAUNCHABLE_SUBDIR
@@ -303,10 +340,8 @@ def main():
         text_color   = pal.color(QPalette.ColorRole.WindowText).name()
         alt_bg       = pal.color(QPalette.ColorRole.Midlight).name()
 
-        # Category area background
         self.cat_widget.setStyleSheet(f"background-color: {alt_bg}; border-radius: 4px;")
 
-        # Script items
         style = f"""
             QLabel {{
                 color: {text_color};
@@ -321,7 +356,6 @@ def main():
         for label in self.script_labels:
             label.setStyleSheet(style)
 
-        # Category buttons (with border as you added)
         btn_style = f"""
             QPushButton {{
                 padding: 3px 8px;
