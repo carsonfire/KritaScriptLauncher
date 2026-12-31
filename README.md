@@ -43,10 +43,8 @@ For changes to take effect, start/restart Krita.
 
 ## How to install
 
-https://github.com/carsonfire/KritaScriptLauncher/releases/download/v1.0.0/KritaScriptLauncher.zip
+In Krita, go to the menu and select `Import Python Plugin From Web` or `Import Python Plugin From File` from `Tools > Scripts`. Use the following link.
 
-Copy/paste that link via Krita's menu: Tools > Scripts > Import Python Plugin From Web
+https://github.com/carsonfire/KritaScriptLauncher/releases/latest/download/KritaScriptLauncher.zip
 
-OR click to download, then choose the ZIP from your desktop with Tools > Scripts > Import Python Plugin From File
-
-THEN start or restart Krita, click on "Script Launcher" under Settings > Dockers.
+Script Launcher will now appear in `Settings > Dockers` when you start/restart Krita.
