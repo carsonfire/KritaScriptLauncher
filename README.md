@@ -1,5 +1,8 @@
 # Krita Script Launcher Docker
 
+> [!IMPORTANT]
+> The ZIP file for version 1.0.0 was malformed, so... if you got this before, it probably didn't work. Even though there's an update, the old version was fixed. Both ZIP files should install properly now.
+
 Krita 5/6 docker with category tabs to quickly access endless scripts and shortcuts. This is inspired by and similar to the wonderful WORKFLOW BUTTONS docker. The difference is that your functions are listed as plain text, clickable, instead of icon buttons, and divided into categories so you can manage smaller groups of scripts at a time.
 
 If you're new to Krita scripts, they can do almost anything you can imagine to extend Krita's functionality. The following displays my current collection (constantly changing) using different color themes, and I will post many of these scripts here on GitHub, or on my [Carson Fire blog](https://carsonfire.wordpress.com/) where you can also get a load of my comics and art.
